@@ -4,6 +4,12 @@ An autonomous customer support agent that listens to a Slack channel, researches
 
 Built on **Anthropic's Claude Managed Agents** platform, with a lightweight Val Town webhook bridging Slack to the agent.
 
+## Demo
+
+![Support Agent answering questions in Slack](slackbot.png)
+
+The agent in action in `#claude-managed-agents-testing`: it answers product questions with a direct answer, a bolded key insight, and a source link to the relevant Notion page. When the knowledge base doesn't have a confident answer (the Meesho question above), it escalates to a human teammate instead of guessing.
+
 ## What it does
 
 - Listens for `@Support Agent` mentions in a designated Slack channel
@@ -44,6 +50,12 @@ See [architecture.md](architecture.md) for the full sequence diagram, setup step
    - Searches Notion (max 3 searches, 1 fetch — strict budget to avoid context overflow)
    - Either posts an answer with source link, or escalates
 5. Reply lands back in Slack via the Slack MCP.
+
+### Inside a session
+
+![Managed Agents session view showing the agent's tool calls and final answer](claude-managed-agents.png)
+
+The Anthropic Console's session view shows exactly what the agent did for one PhonePe-behavior question: received the Slack message, ran a few targeted `Notion-search` calls, fetched the one page that looked promising, then posted the answer back to Slack — all in ~33 seconds, well under the research budget set in the system prompt.
 
 ## Files
 
